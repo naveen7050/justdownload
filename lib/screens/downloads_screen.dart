@@ -335,6 +335,8 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
         return const Color(0xFFFBBF24);
       case DownloadStatus.queued:
         return const Color(0xFF8B5CF6);
+      case DownloadStatus.paused:
+        return const Color(0xFFFBBF24);
     }
   }
 
@@ -350,6 +352,8 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
         return Icons.cancel_rounded;
       case DownloadStatus.queued:
         return Icons.schedule_rounded;
+      case DownloadStatus.paused:
+        return Icons.pause_circle_rounded;
     }
   }
 

@@ -3,9 +3,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 import 'screens/splash_screen.dart';
+import 'services/download_service.dart';
+import 'services/notification_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize notification service
+  await NotificationService.initialize();
+
+  // Register download service notification action handlers
+  DownloadService.registerNotificationActions();
+
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
@@ -30,6 +39,9 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
+
+    // Check if app was launched via notification tap
+    NotificationService.checkNotificationLaunch();
 
     // For sharing or opening urls/text coming from outside the app while the app is in the memory
     _intentDataStreamSubscription = ReceiveSharingIntent.instance
@@ -116,9 +128,7 @@ class _MyAppState extends State<MyApp> {
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: BorderSide(
-              color: Colors.white.withValues(alpha: 0.06),
-            ),
+            side: BorderSide(color: Colors.white.withValues(alpha: 0.06)),
           ),
         ),
         snackBarTheme: SnackBarThemeData(

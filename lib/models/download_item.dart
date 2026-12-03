@@ -110,4 +110,5 @@ enum DownloadStatus {
   completed,
   failed,
   canceled,
+  paused,
 }
